@@ -25,6 +25,7 @@ public class StudyGuide {
     int sum = 0;
     while (current != null){
       if(index % 2 != 0) sum += current.data;
+      index ++;
       current = current.next;
     }
     return sum;
