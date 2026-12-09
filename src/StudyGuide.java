@@ -208,8 +208,8 @@ public class StudyGuide {
    *         has a higher average (there will not be a tie)
    */
   public static String higherAverage(ListNode head, TreeNode root) {
-    int listCount = 0;
-    int listSum = 0;
+    double listCount = 0;
+    double listSum = 0;
     ListNode current = head;
     while(current != null){
       listSum += current.data;
@@ -218,9 +218,12 @@ public class StudyGuide {
     }
     double ListAVG = listSum / listCount;
 
-    int treeSum = TreeSum(root);
-    int treeCount = TreeCount(root);
-    double treeAVG = treeCount / treeSum;
+    double treeSum = TreeSum(root);
+    double treeCount = TreeCount(root);
+    System.out.println("treecount = "+ treeCount + " treesum =" + treeSum);
+    double treeAVG = treeSum / treeCount;
+    System.out.println(treeAVG);
+    System.out.println(ListAVG);
     if(treeAVG > ListAVG) return "tree";
     else return "list";
   }
